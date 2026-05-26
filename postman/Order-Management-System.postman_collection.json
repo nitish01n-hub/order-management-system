@@ -1,0 +1,648 @@
+{
+  "info": {
+    "name": "Order Management System - Microservices",
+    "_postman_id": "8b6c6c2d-8f5d-4d3a-a111-oms-microservices",
+    "description": "Complete Postman collection for Order Management System microservices project.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gatewayUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "authUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "productUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "inventoryUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "orderUrl",
+      "value": "http://localhost:8084"
+    },
+    {
+      "key": "paymentUrl",
+      "value": "http://localhost:8085"
+    },
+    {
+      "key": "notificationUrl",
+      "value": "http://localhost:8086"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Auth Service",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{authUrl}}/api/auth/register",
+              "host": [
+                "{{authUrl}}/api/auth/register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Nitish Kumar\",\n  \"email\": \"nitish@gmail.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login User - Save Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{authUrl}}/api/auth/login",
+              "host": [
+                "{{authUrl}}/api/auth/login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"nitish@gmail.com\",\n  \"password\": \"password123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const response = pm.response.json();",
+                  "if (response.token) {",
+                  "    pm.collectionVariables.set(\"token\", response.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{authUrl}}/api/users/profile",
+              "host": [
+                "{{authUrl}}/api/users/profile"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{authUrl}}/api/admin/dashboard",
+              "host": [
+                "{{authUrl}}/api/admin/dashboard"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Product Service",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{productUrl}}/api/products",
+              "host": [
+                "{{productUrl}}/api/products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"IPHONE-15\",\n  \"name\": \"iPhone 15\",\n  \"description\": \"Apple iPhone 15 128GB\",\n  \"price\": 79999.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{productUrl}}/api/products",
+              "host": [
+                "{{productUrl}}/api/products"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Product By SKU",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{productUrl}}/api/products/IPHONE-15",
+              "host": [
+                "{{productUrl}}/api/products/IPHONE-15"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{productUrl}}/api/products/IPHONE-15",
+              "host": [
+                "{{productUrl}}/api/products/IPHONE-15"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"IPHONE-15\",\n  \"name\": \"iPhone 15\",\n  \"description\": \"Apple iPhone 15 256GB\",\n  \"price\": 84999.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Deactivate Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{productUrl}}/api/products/IPHONE-15",
+              "host": [
+                "{{productUrl}}/api/products/IPHONE-15"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Inventory Service",
+      "item": [
+        {
+          "name": "Add Inventory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{inventoryUrl}}/api/inventory",
+              "host": [
+                "{{inventoryUrl}}/api/inventory"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"IPHONE-15\",\n  \"quantity\": 50\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Inventory",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{inventoryUrl}}/api/inventory/IPHONE-15",
+              "host": [
+                "{{inventoryUrl}}/api/inventory/IPHONE-15"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reduce Inventory",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{inventoryUrl}}/api/inventory/IPHONE-15/reduce?quantity=2",
+              "host": [
+                "{{inventoryUrl}}/api/inventory/IPHONE-15/reduce?quantity=2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Order Service",
+      "item": [
+        {
+          "name": "Place Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{orderUrl}}/api/orders",
+              "host": [
+                "{{orderUrl}}/api/orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerEmail\": \"nitish@gmail.com\",\n  \"sku\": \"IPHONE-15\",\n  \"quantity\": 2,\n  \"unitPrice\": 79999.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Order By Number",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{orderUrl}}/api/orders/ORD-12345678",
+              "host": [
+                "{{orderUrl}}/api/orders/ORD-12345678"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Orders By Customer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{orderUrl}}/api/orders/customer/nitish@gmail.com",
+              "host": [
+                "{{orderUrl}}/api/orders/customer/nitish@gmail.com"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Payment Service",
+      "item": [
+        {
+          "name": "Process Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{paymentUrl}}/api/payments",
+              "host": [
+                "{{paymentUrl}}/api/payments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderNumber\": \"ORD-12345678\",\n  \"amount\": 159998.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Payment By Transaction Id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{paymentUrl}}/api/payments/TXN-12345678",
+              "host": [
+                "{{paymentUrl}}/api/payments/TXN-12345678"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Notification Service",
+      "item": [
+        {
+          "name": "Send Notification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{notificationUrl}}/api/notifications",
+              "host": [
+                "{{notificationUrl}}/api/notifications"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"nitish@gmail.com\",\n  \"subject\": \"Order Confirmation\",\n  \"message\": \"Your order has been placed successfully.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Notifications By Recipient",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{notificationUrl}}/api/notifications/nitish@gmail.com",
+              "host": [
+                "{{notificationUrl}}/api/notifications/nitish@gmail.com"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Gateway Routes",
+      "item": [
+        {
+          "name": "Gateway - Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/auth/register",
+              "host": [
+                "{{gatewayUrl}}/api/auth/register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Nitish Kumar\",\n  \"email\": \"gatewayuser@gmail.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Gateway - Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/auth/login",
+              "host": [
+                "{{gatewayUrl}}/api/auth/login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"gatewayuser@gmail.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Gateway - Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/products",
+              "host": [
+                "{{gatewayUrl}}/api/products"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Gateway - Inventory",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/inventory/IPHONE-15",
+              "host": [
+                "{{gatewayUrl}}/api/inventory/IPHONE-15"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Gateway - Orders By Customer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/orders/customer/nitish@gmail.com",
+              "host": [
+                "{{gatewayUrl}}/api/orders/customer/nitish@gmail.com"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
