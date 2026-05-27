@@ -1,20 +1,37 @@
 # Order Management System – Microservices Architecture
 
-A production-style **Order Management System** built using **Java 17, Spring Boot, Spring Cloud, MySQL, Kafka, Redis, Docker, Eureka, API Gateway, JWT Security, Feign Client, Swagger, Validation, and Global Exception Handling**.
+![Java](https://img.shields.io/badge/Java-17-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.5-brightgreen)
+![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2023.0.3-blue)
+![MySQL](https://img.shields.io/badge/MySQL-8-blue)
+![Kafka](https://img.shields.io/badge/Kafka-EventDriven-black)
+![Docker](https://img.shields.io/badge/Docker-Containerized-blue)
+![Swagger](https://img.shields.io/badge/API-Swagger-green)
+![CI](https://img.shields.io/badge/CI-GitHub%20Actions-success)
 
-This project is designed to demonstrate practical microservices concepts used in real backend systems such as authentication, product management, inventory validation, order processing, payment handling, and notification logging.
+A production-style **Order Management System** built using **Java 17, Spring Boot, Spring Cloud, MySQL, Kafka, Redis, Docker, Eureka, API Gateway, JWT Security, OpenFeign, Swagger, Validation, and Global Exception Handling**.
+
+This project demonstrates a real-world microservices backend architecture including authentication, product management, inventory validation, order processing, payment handling, notification flow, service discovery, centralized routing, and containerized infrastructure.
 
 ---
 
-## 1. Project Overview
+# Project Overview
 
-The system allows customers to register, login, browse products, check inventory, place orders, process payments, and trigger notifications.
+The system allows users to:
 
-The project follows a distributed microservices architecture where each service has a separate responsibility, database, and API layer.
+- Register and login securely using JWT authentication
+- Manage products and inventory
+- Place customer orders
+- Process payments
+- Send notifications
+- Access services through API Gateway
+- Register services dynamically using Eureka Discovery Server
+
+Each microservice owns its own database and responsibility, following microservices best practices.
 
 ---
 
-## 2. Architecture
+# Architecture
 
 ```text
 Client / Postman / Swagger
@@ -35,70 +52,173 @@ Eureka Discovery Server :8761
 
 ---
 
-## 3. Microservices
+# Project Screenshots
 
-| Service | Port | Responsibility |
-|---|---:|---|
-| discovery-server | 8761 | Service registry using Eureka |
-| api-gateway | 8080 | Central routing and JWT validation |
-| auth-service | 8081 | User registration, login, JWT generation, role-based security |
-| product-service | 8082 | Product catalog management |
-| inventory-service | 8083 | Stock creation, lookup, and stock reduction |
-| order-service | 8084 | Order placement and inventory integration |
-| payment-service | 8085 | Payment processing and transaction generation |
-| notification-service | 8086 | Notification logging and Kafka consumer structure |
+## Eureka Dashboard
+
+All microservices successfully registered with Eureka Discovery Server.
+
+![Eureka Dashboard](screenshots/eureka-all-services.png)
 
 ---
 
-## 4. Tech Stack
+## Docker Infrastructure
+
+Kafka, Zookeeper, Redis, and isolated MySQL containers running through Docker Compose.
+
+![Docker Infrastructure](screenshots/docker-containers.png)
+
+---
+
+# Swagger Documentation
+
+## Auth Service
+
+![Auth Swagger](screenshots/auth-swagger.png)
+
+---
+
+## Product Service
+
+![Product Swagger](screenshots/product-swagger.png)
+
+---
+
+## Inventory Service
+
+![Inventory Swagger](screenshots/inventory-swagger.png)
+
+---
+
+## Order Service
+
+![Order Swagger](screenshots/order-swagger.png)
+
+---
+
+## Payment Service
+
+![Payment Swagger](screenshots/payment-swagger.png)
+
+---
+
+## Notification Service
+
+![Notification Swagger](screenshots/notification-swagger.png)
+
+---
+
+# API Flow Screenshots
+
+## User Registration
+
+![Register API](screenshots/register-api.png)
+
+---
+
+## User Login With JWT
+
+![Login API](screenshots/login-api-token.png)
+
+---
+
+## Create Product
+
+![Create Product](screenshots/create-product-api.png)
+
+---
+
+## Add Inventory
+
+![Add Inventory](screenshots/add-inventory-api.png)
+
+---
+
+## Place Order
+
+![Place Order](screenshots/place-order-api.png)
+
+---
+
+## Process Payment
+
+![Payment API](screenshots/payment-api.png)
+
+---
+
+## Send Notification
+
+![Notification API](screenshots/notification-api.png)
+
+---
+
+# Microservices
+
+| Service | Port | Responsibility |
+|---|---:|---|
+| discovery-server | 8761 | Eureka service registry |
+| config-server | 8888 | Centralized configuration management |
+| api-gateway | 8080 | Centralized routing and security |
+| auth-service | 8081 | Authentication and JWT generation |
+| product-service | 8082 | Product catalog management |
+| inventory-service | 8083 | Inventory and stock management |
+| order-service | 8084 | Order placement and inventory integration |
+| payment-service | 8085 | Payment processing |
+| notification-service | 8086 | Notification handling and Kafka consumer structure |
+
+---
+
+# Tech Stack
 
 | Category | Technology |
 |---|---|
 | Language | Java 17 |
 | Framework | Spring Boot 3 |
-| Microservices | Spring Cloud, Eureka, API Gateway |
+| Microservices | Spring Cloud |
+| Service Discovery | Eureka Server |
+| API Gateway | Spring Cloud Gateway |
 | Security | Spring Security, JWT |
 | Database | MySQL |
 | ORM | Spring Data JPA, Hibernate |
-| Communication | REST, OpenFeign |
+| Inter-Service Communication | OpenFeign |
 | Messaging | Kafka |
-| Caching | Redis / Caffeine structure |
+| Caching | Redis / Caffeine-ready structure |
 | Documentation | Swagger / OpenAPI |
 | Containerization | Docker, Docker Compose |
 | Build Tool | Maven |
+| CI/CD | GitHub Actions |
 | Testing Tool | Postman |
 
 ---
 
-## 5. Key Features
+# Key Features
 
-- Multi-module Maven microservices project
-- Service discovery using Eureka
-- Centralized routing using API Gateway
-- JWT-based authentication
-- Role-based authorization
-- Separate database per service
-- Product CRUD operations
-- Inventory stock management
-- Order placement with inventory validation
+- Multi-module Maven microservices architecture
+- Eureka-based service discovery
+- API Gateway centralized routing
+- JWT-based authentication and authorization
+- Separate database per microservice
+- Product and inventory management
+- Order lifecycle management
 - Payment transaction processing
-- Notification logging
-- Kafka-ready notification consumer
-- Redis/cache-ready product service
+- Notification handling
+- Kafka-ready event-driven structure
+- Redis-ready caching support
 - Swagger API documentation
-- Docker Compose based infrastructure
+- Dockerized infrastructure
+- Request validation
 - Global exception handling
-- Request validation using Jakarta Validation
-- Clean layered architecture
+- Layered clean architecture
 
 ---
 
-## 6. Folder Structure
+# Folder Structure
 
 ```text
 Order-Management-System/
 │
 ├── discovery-server/
+├── config-server/
 ├── api-gateway/
 ├── auth-service/
 ├── product-service/
@@ -107,8 +227,8 @@ Order-Management-System/
 ├── payment-service/
 ├── notification-service/
 │
+├── screenshots/
 ├── postman/
-│   └── Order-Management-System.postman_collection.json
 │
 ├── docker-compose.yml
 ├── pom.xml
@@ -117,18 +237,18 @@ Order-Management-System/
 
 ---
 
-## 7. Prerequisites
+# Prerequisites
 
 Install the following:
 
 - Java 17+
 - Maven 3.9+
-- MySQL or Docker
 - Docker Desktop
-- Postman
+- MySQL
 - Git
+- Postman
 
-Check versions:
+Check installed versions:
 
 ```bash
 java -version
@@ -138,9 +258,9 @@ docker --version
 
 ---
 
-## 8. Database Setup
+# Database Setup
 
-If running services locally without Docker, create these databases manually:
+Create databases manually if running locally without Docker:
 
 ```sql
 CREATE DATABASE auth_db;
@@ -151,11 +271,11 @@ CREATE DATABASE payment_db;
 CREATE DATABASE notification_db;
 ```
 
-Update MySQL username/password in each service `application.yml` if required.
+Update MySQL username/password inside each service `application.yml`.
 
 ---
 
-## 9. Build Project
+# Build Project
 
 From root folder:
 
@@ -163,7 +283,7 @@ From root folder:
 mvn clean install
 ```
 
-To skip tests:
+Skip tests if required:
 
 ```bash
 mvn clean install -DskipTests
@@ -171,37 +291,50 @@ mvn clean install -DskipTests
 
 ---
 
-## 10. Run Services Locally
+# Run Services Locally
 
 Start services in this order:
 
-### 1. Discovery Server
+## 1. Discovery Server
 
 ```bash
 cd discovery-server
 mvn spring-boot:run
 ```
 
-URL:
+Eureka Dashboard:
 
 ```text
 http://localhost:8761
 ```
 
-### 2. API Gateway
+---
+
+## 2. Config Server
+
+```bash
+cd config-server
+mvn spring-boot:run
+```
+
+---
+
+## 3. API Gateway
 
 ```bash
 cd api-gateway
 mvn spring-boot:run
 ```
 
-URL:
+Gateway URL:
 
 ```text
 http://localhost:8080
 ```
 
-### 3. Auth Service
+---
+
+## 4. Auth Service
 
 ```bash
 cd auth-service
@@ -214,7 +347,9 @@ Swagger:
 http://localhost:8081/swagger-ui/index.html
 ```
 
-### 4. Product Service
+---
+
+## 5. Product Service
 
 ```bash
 cd product-service
@@ -227,7 +362,9 @@ Swagger:
 http://localhost:8082/swagger-ui/index.html
 ```
 
-### 5. Inventory Service
+---
+
+## 6. Inventory Service
 
 ```bash
 cd inventory-service
@@ -240,7 +377,9 @@ Swagger:
 http://localhost:8083/swagger-ui/index.html
 ```
 
-### 6. Order Service
+---
+
+## 7. Order Service
 
 ```bash
 cd order-service
@@ -253,7 +392,9 @@ Swagger:
 http://localhost:8084/swagger-ui/index.html
 ```
 
-### 7. Payment Service
+---
+
+## 8. Payment Service
 
 ```bash
 cd payment-service
@@ -266,7 +407,9 @@ Swagger:
 http://localhost:8085/swagger-ui/index.html
 ```
 
-### 8. Notification Service
+---
+
+## 9. Notification Service
 
 ```bash
 cd notification-service
@@ -281,21 +424,21 @@ http://localhost:8086/swagger-ui/index.html
 
 ---
 
-## 11. Run Using Docker Compose
+# Run Using Docker Compose
 
-Build project first:
+Build all services first:
 
 ```bash
 mvn clean package -DskipTests
 ```
 
-Run all services:
+Run complete infrastructure:
 
 ```bash
 docker compose up --build
 ```
 
-Stop all services:
+Stop containers:
 
 ```bash
 docker compose down
@@ -303,15 +446,15 @@ docker compose down
 
 ---
 
-## 12. API Flow
+# API Flow
 
-Recommended testing flow:
+Recommended testing order:
 
 ```text
 1. Register user
-2. Login user and copy JWT token
+2. Login and copy JWT token
 3. Create product
-4. Add inventory for product SKU
+4. Add inventory
 5. Place order
 6. Process payment
 7. Send notification
@@ -319,62 +462,72 @@ Recommended testing flow:
 
 ---
 
-## 13. Main API Endpoints
+# Main API Endpoints
 
-### Auth Service
+## Auth Service
 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/auth/register` | Register user |
-| POST | `/api/auth/login` | Login and get JWT |
-| GET | `/api/users/profile` | Get logged-in user profile |
+| POST | `/api/auth/login` | Login and generate JWT |
+| GET | `/api/users/profile` | Get authenticated profile |
 | GET | `/api/admin/dashboard` | Admin-only endpoint |
 
-### Product Service
+---
+
+## Product Service
 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/products` | Create product |
-| GET | `/api/products` | Get active products |
+| GET | `/api/products` | Get products |
 | GET | `/api/products/{sku}` | Get product by SKU |
 | PUT | `/api/products/{sku}` | Update product |
 | DELETE | `/api/products/{sku}` | Deactivate product |
 
-### Inventory Service
+---
+
+## Inventory Service
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/inventory` | Add or update stock |
-| GET | `/api/inventory/{sku}` | Get stock by SKU |
+| POST | `/api/inventory` | Add stock |
+| GET | `/api/inventory/{sku}` | Get stock |
 | PUT | `/api/inventory/{sku}/reduce?quantity=1` | Reduce stock |
 
-### Order Service
+---
+
+## Order Service
 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/orders` | Place order |
-| GET | `/api/orders/{orderNumber}` | Get order by order number |
-| GET | `/api/orders/customer/{email}` | Get customer orders |
+| GET | `/api/orders/{orderNumber}` | Get order |
+| GET | `/api/orders/customer/{email}` | Customer orders |
 
-### Payment Service
+---
+
+## Payment Service
 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/payments` | Process payment |
-| GET | `/api/payments/{transactionId}` | Get payment details |
+| GET | `/api/payments/{transactionId}` | Get payment |
 
-### Notification Service
+---
+
+## Notification Service
 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/notifications` | Send notification |
-| GET | `/api/notifications/{recipient}` | Get notifications by recipient |
+| GET | `/api/notifications/{recipient}` | Get notifications |
 
 ---
 
-## 14. Sample Requests
+# Sample Requests
 
-### Register
+## Register
 
 ```json
 {
@@ -384,7 +537,9 @@ Recommended testing flow:
 }
 ```
 
-### Login
+---
+
+## Login
 
 ```json
 {
@@ -393,7 +548,9 @@ Recommended testing flow:
 }
 ```
 
-### Create Product
+---
+
+## Create Product
 
 ```json
 {
@@ -404,7 +561,9 @@ Recommended testing flow:
 }
 ```
 
-### Add Inventory
+---
+
+## Add Inventory
 
 ```json
 {
@@ -413,7 +572,9 @@ Recommended testing flow:
 }
 ```
 
-### Place Order
+---
+
+## Place Order
 
 ```json
 {
@@ -424,7 +585,9 @@ Recommended testing flow:
 }
 ```
 
-### Process Payment
+---
+
+## Process Payment
 
 ```json
 {
@@ -433,7 +596,9 @@ Recommended testing flow:
 }
 ```
 
-### Send Notification
+---
+
+## Send Notification
 
 ```json
 {
@@ -445,11 +610,11 @@ Recommended testing flow:
 
 ---
 
-## 15. Authentication
+# Authentication
 
-The `auth-service` generates JWT token after login.
+JWT token is generated after successful login.
 
-For secured APIs, pass token in header:
+Use token in secured APIs:
 
 ```text
 Authorization: Bearer <JWT_TOKEN>
@@ -457,63 +622,55 @@ Authorization: Bearer <JWT_TOKEN>
 
 ---
 
-## 16. Swagger URLs
+# Swagger URLs
 
-| Service | Swagger URL |
+| Service | URL |
 |---|---|
-| Auth | http://localhost:8081/swagger-ui/index.html |
-| Product | http://localhost:8082/swagger-ui/index.html |
-| Inventory | http://localhost:8083/swagger-ui/index.html |
-| Order | http://localhost:8084/swagger-ui/index.html |
-| Payment | http://localhost:8085/swagger-ui/index.html |
-| Notification | http://localhost:8086/swagger-ui/index.html |
+| Auth Service | http://localhost:8081/swagger-ui/index.html |
+| Product Service | http://localhost:8082/swagger-ui/index.html |
+| Inventory Service | http://localhost:8083/swagger-ui/index.html |
+| Order Service | http://localhost:8084/swagger-ui/index.html |
+| Payment Service | http://localhost:8085/swagger-ui/index.html |
+| Notification Service | http://localhost:8086/swagger-ui/index.html |
 
 ---
 
-## 17. Postman Collection
+# Architecture Highlights
 
-Import this file into Postman:
+- Database-per-service architecture
+- Eureka-based service discovery
+- API Gateway centralized routing
+- JWT stateless authentication
+- OpenFeign inter-service communication
+- Kafka-ready event-driven structure
+- Dockerized infrastructure
+- Redis-ready caching structure
+- Layered clean architecture
+- DTO and validation pattern
+- Swagger API documentation
+- GitHub Actions CI workflow
+
+---
+
+# CI/CD Pipeline
+
+GitHub Actions workflow configured for automated Maven build validation.
+
+Workflow file:
 
 ```text
-postman/Order-Management-System.postman_collection.json
-```
-
-Set environment variables if needed:
-
-```text
-gatewayUrl = http://localhost:8080
-authUrl = http://localhost:8081
-productUrl = http://localhost:8082
-inventoryUrl = http://localhost:8083
-orderUrl = http://localhost:8084
-paymentUrl = http://localhost:8085
-notificationUrl = http://localhost:8086
-token = JWT token after login
+.github/workflows/ci.yaml
 ```
 
 ---
 
-## 18. Important Notes
+# Resume Description
 
-- First registered user becomes `ROLE_ADMIN`.
-- Next users become `ROLE_CUSTOMER`.
-- Product SKU should be unique.
-- Inventory should exist before placing order.
-- Order service calls Inventory service using Feign.
-- Notification service includes Kafka consumer structure.
-- Docker Compose provides MySQL, Redis, Kafka, and service containers.
+Designed and developed a distributed Order Management System using Java 17, Spring Boot, Spring Cloud, Eureka, API Gateway, JWT Security, MySQL, Kafka, Redis, Docker, OpenFeign, and Swagger. Implemented authentication, centralized routing, inventory validation, order lifecycle management, payment processing, notification handling, service discovery, exception handling, request validation, and containerized deployment using Docker Compose. Integrated CI workflow using GitHub Actions and followed microservices best practices including database-per-service architecture and inter-service communication.
 
 ---
 
-## 19. Resume Description
-
-**Order Management System – Microservices Architecture**
-
-Built a distributed order management platform using Java 17, Spring Boot, Spring Cloud, Eureka, API Gateway, JWT Security, MySQL, Kafka, Redis, Docker, Feign Client, and Swagger. Implemented authentication, product catalog, inventory management, order processing, payment workflow, notification handling, service discovery, centralized routing, validation, exception handling, and containerized deployment.
-
----
-
-## 20. Interview Explanation
+# Interview Explanation
 
 This project demonstrates:
 
@@ -521,23 +678,23 @@ This project demonstrates:
 - API Gateway pattern
 - Service discovery using Eureka
 - JWT authentication and role-based authorization
-- Database per service pattern
-- Synchronous communication using Feign Client
-- Event-driven readiness using Kafka
-- Containerization using Docker Compose
-- Clean layered architecture
-- Real-world order lifecycle design
+- Database-per-service architecture
+- Feign Client inter-service communication
+- Kafka-ready asynchronous design
+- Docker containerization
+- Distributed backend system design
+- Real-world order lifecycle implementation
 
 ---
 
-## 21. Future Improvements
+# Future Improvements
 
-- Add centralized config server
-- Add distributed tracing using Zipkin
 - Add centralized logging using ELK
+- Add distributed tracing using Zipkin
 - Add Kubernetes manifests
-- Add Jenkins pipeline
+- Add Jenkins deployment pipeline
 - Add refresh token support
-- Add payment failure rollback flow
-- Add circuit breaker fallback methods
-- Add integration tests with Testcontainers
+- Add payment rollback flow
+- Add Resilience4j circuit breaker
+- Add integration testing using Testcontainers
+- Add complete Kafka producer flow

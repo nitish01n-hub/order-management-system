@@ -1,4 +1,3 @@
-
 package com.nitish.orders.inventory.controller;
 
 import com.nitish.orders.inventory.dto.InventoryRequest;
@@ -23,13 +22,13 @@ public class InventoryController {
     }
 
     @GetMapping("/{sku}")
-    public Inventory getInventory(@PathVariable String sku) {
+    public Inventory getInventory(@PathVariable("sku") String sku) {
         return inventoryService.getInventory(sku);
     }
 
     @PutMapping("/{sku}/reduce")
-    public String reduceStock(@PathVariable String sku,
-                              @RequestParam Integer quantity) {
+    public String reduceStock(@PathVariable("sku") String sku,
+                              @RequestParam("quantity") Integer quantity) {
         return inventoryService.reduceStock(sku, quantity);
     }
 }
